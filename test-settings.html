@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Configurações - CyberLens</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .credentials {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+        }
+        
+        .credentials h3 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .app-link {
+            background: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .app-link:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .test-section {
+            margin: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-header:hover {
+            background: #e9ecef;
+        }
+        
+        .section-header h3 {
+            color: #495057;
+            margin: 0;
+        }
+        
+        .section-content {
+            padding: 20px;
+            display: none;
+        }
+        
+        .section-content.active {
+            display: block;
+        }
+        
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+        
+        .test-item:last-child {
+            border-bottom: none;
+        }
+        
+        .test-checkbox {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+        
+        .test-label {
+            flex: 1;
+            cursor: pointer;
+        }
+        
+        .test-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            height: 20px;
+            border-radius: 10px;
+            margin: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .instructions {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .instructions h4 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 5px 0;
+        }
+        
+        .summary {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .test-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .test-checkbox {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Teste de Configurações</h1>
+            <p>CyberLens Mobile App - Validação Completa</p>
+        </div>
+        
+        <div class="credentials">
+            <h3>🔑 Credenciais de Teste</h3>
+            <p><strong>Email:</strong> admin@cyberlens.com</p>
+            <p><strong>Senha:</strong> admin123</p>
+        </div>
+        
+        <div class="credentials" style="border-left-color: #ffc107; background: #fff3cd;">
+            <h3 style="color: #856404;">⚠️ Limitações do Ambiente Web</h3>
+            <p><strong>Funcionalidades que NÃO funcionam no navegador:</strong></p>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li>🔐 Autenticação Biométrica (requer hardware nativo)</li>
+                <li>🔒 Bloqueio Automático (recurso nativo)</li>
+                <li>🔔 Notificações Push reais</li>
+                <li>📱 2FA com SMS (limitado no web)</li>
+            </ul>
+            <p><strong>✅ Todas as outras funcionalidades funcionam normalmente!</strong></p>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="http://localhost:8081" target="_blank" class="app-link">
+                🚀 Abrir Aplicativo CyberLens
+            </a>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% Concluído (0/17 testes)</div>
+        
+        <!-- Seção 1: Perfil do Usuário -->
+        <div class="test-section">
+            <div class="section-header" onclick="toggleSection('profile')">
+                <h3>👤 Perfil do Usuário</h3>
+                <span class="toggle-icon" id="profile-icon">▼</span>
+            </div>
+            <div class="section-content" id="profile-content">
+                <div class="instructions">
+                    <h4>📋 Instruções:</h4>
+                    <ol>
+                        <li>Faça login com as credenciais fornecidas</li>
+                        <li>Navegue até a aba 'Configurações'</li>
+                        <li>Verifique se o perfil é exibido corretamente</li>
+                        <li>Teste a edição do perfil</li>
+                    </ol>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="profile-display" onchange="updateProgress()">
+                    <label class="test-label" for="profile-display">Exibição do perfil (nome, email, função)</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="profile-edit" onchange="updateProgress()">
+                    <label class="test-label" for="profile-edit">Edição do perfil (alterar nome e email)</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="profile-save" onchange="updateProgress()">
+                    <label class="test-label" for="profile-save">Salvamento das alterações</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção 2: Notificações -->
+        <div class="test-section">
+            <div class="section-header" onclick="toggleSection('notifications')">
+                <h3>🔔 Notificações</h3>
+                <span class="toggle-icon" id="notifications-icon">▼</span>
+            </div>
+            <div class="section-content" id="notifications-content">
+                <div class="instructions">
+                    <h4>📋 Instruções:</h4>
+                    <ol>
+                        <li>Teste cada switch de notificação</li>
+                        <li>Verifique se as configurações são salvas</li>
+                        <li>Confirme mensagens de sucesso</li>
+                        <li>⚠️ Notificações push reais não funcionam no web</li>
+                    </ol>
+                    <p style="color: #856404; font-size: 0.9em; margin-top: 10px;"><strong>Nota:</strong> Interface e salvamento funcionam. Push notifications reais precisam de app nativo.</p>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="notif-push" onchange="updateProgress()">
+                    <label class="test-label" for="notif-push">Notificações Push</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="notif-email" onchange="updateProgress()">
+                    <label class="test-label" for="notif-email">Notificações por Email</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="notif-security" onchange="updateProgress()">
+                    <label class="test-label" for="notif-security">Alertas de Segurança</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="notif-updates" onchange="updateProgress()">
+                    <label class="test-label" for="notif-updates">Atualizações do App</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção 3: Segurança -->
+        <div class="test-section">
+            <div class="section-header" onclick="toggleSection('security')">
+                <h3>🔒 Segurança</h3>
+                <span class="toggle-icon" id="security-icon">▼</span>
+            </div>
+            <div class="section-content" id="security-content">
+                <div class="instructions">
+                    <h4>📋 Instruções:</h4>
+                    <ol>
+                        <li>Teste switches de configuração (interface funciona)</li>
+                        <li>⚠️ Biométrica: Mostrará erro "não suportado" no web (normal)</li>
+                        <li>⚠️ Bloqueio automático: Interface funciona, mas não bloqueia no web</li>
+                        <li>✅ Timeout: Configuração é salva normalmente</li>
+                    </ol>
+                    <p style="color: #856404; font-size: 0.9em; margin-top: 10px;"><strong>Nota:</strong> Para testar funcionalidades completas, use dispositivo Android com Expo Go.</p>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="security-2fa" onchange="updateProgress()">
+                    <label class="test-label" for="security-2fa">Autenticação de Dois Fatores</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="security-biometric" onchange="updateProgress()">
+                    <label class="test-label" for="security-biometric">Autenticação Biométrica</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="security-autolock" onchange="updateProgress()">
+                    <label class="test-label" for="security-autolock">Bloqueio Automático</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="security-timeout" onchange="updateProgress()">
+                    <label class="test-label" for="security-timeout">Configuração de Timeout</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção 4: Aparência -->
+        <div class="test-section">
+            <div class="section-header" onclick="toggleSection('appearance')">
+                <h3>🎨 Aparência</h3>
+                <span class="toggle-icon" id="appearance-icon">▼</span>
+            </div>
+            <div class="section-content" id="appearance-content">
+                <div class="instructions">
+                    <h4>📋 Instruções:</h4>
+                    <ol>
+                        <li>Teste seleção de temas (Claro/Escuro/Automático)</li>
+                        <li>Teste seleção de idiomas (PT/EN/ES)</li>
+                        <li>Verifique se as alterações são salvas</li>
+                    </ol>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="appearance-theme" onchange="updateProgress()">
+                    <label class="test-label" for="appearance-theme">Seleção de Tema</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="appearance-language" onchange="updateProgress()">
+                    <label class="test-label" for="appearance-language">Seleção de Idioma</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção 5: Rede -->
+        <div class="test-section">
+            <div class="section-header" onclick="toggleSection('network')">
+                <h3>🌐 Rede</h3>
+                <span class="toggle-icon" id="network-icon">▼</span>
+            </div>
+            <div class="section-content" id="network-content">
+                <div class="instructions">
+                    <h4>📋 Instruções:</h4>
+                    <ol>
+                        <li>Teste configurações de rede</li>
+                        <li>Altere intervalo de atualização</li>
+                        <li>Teste modo de dados reduzidos</li>
+                    </ol>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="network-autorefresh" onchange="updateProgress()">
+                    <label class="test-label" for="network-autorefresh">Atualização Automática</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="network-interval" onchange="updateProgress()">
+                    <label class="test-label" for="network-interval">Intervalo de Atualização</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="network-lowdata" onchange="updateProgress()">
+                    <label class="test-label" for="network-lowdata">Modo de Dados Reduzidos</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção 6: Sobre -->
+        <div class="test-section">
+            <div class="section-header" onclick="toggleSection('about')">
+                <h3>ℹ️ Sobre</h3>
+                <span class="toggle-icon" id="about-icon">▼</span>
+            </div>
+            <div class="section-content" id="about-content">
+                <div class="instructions">
+                    <h4>📋 Instruções:</h4>
+                    <ol>
+                        <li>Verifique informações de versão</li>
+                        <li>Teste todos os links externos</li>
+                        <li>Confirme se tentam abrir corretamente</li>
+                    </ol>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="about-version" onchange="updateProgress()">
+                    <label class="test-label" for="about-version">Informações de Versão</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="about-links" onchange="updateProgress()">
+                    <label class="test-label" for="about-links">Links Externos (Termos, Privacidade, Suporte)</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção 7: Logout -->
+        <div class="test-section">
+            <div class="section-header" onclick="toggleSection('logout')">
+                <h3>🚪 Logout</h3>
+                <span class="toggle-icon" id="logout-icon">▼</span>
+            </div>
+            <div class="section-content" id="logout-content">
+                <div class="instructions">
+                    <h4>📋 Instruções:</h4>
+                    <ol>
+                        <li>Teste o botão de logout</li>
+                        <li>Verifique diálogo de confirmação</li>
+                        <li>Confirme redirecionamento para login</li>
+                    </ol>
+                </div>
+                <div class="test-item">
+                    <input type="checkbox" class="test-checkbox" id="logout-function" onchange="updateProgress()">
+                    <label class="test-label" for="logout-function">Funcionalidade de Logout</label>
+                    <span class="test-status status-pending">Pendente</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="summary" id="summary">
+            <h3>📊 Resumo dos Testes</h3>
+            <p>Complete todos os testes acima para validar as funcionalidades de configuração do CyberLens.</p>
+            <p><strong>Status:</strong> <span id="summaryStatus">Em andamento...</span></p>
+        </div>
+    </div>
+    
+    <script>
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId + '-content');
+            const icon = document.getElementById(sectionId + '-icon');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.classList.remove('rotated');
+            } else {
+                content.classList.add('active');
+                icon.classList.add('rotated');
+            }
+        }
+        
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.test-checkbox');
+            const totalTests = checkboxes.length;
+            let completedTests = 0;
+            
+            checkboxes.forEach(checkbox => {
+                const statusElement = checkbox.parentElement.querySelector('.test-status');
+                if (checkbox.checked) {
+                    completedTests++;
+                    statusElement.textContent = 'Concluído';
+                    statusElement.className = 'test-status status-completed';
+                } else {
+                    statusElement.textContent = 'Pendente';
+                    statusElement.className = 'test-status status-pending';
+                }
+            });
+            
+            const percentage = Math.round((completedTests / totalTests) * 100);
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = 
+                `${percentage}% Concluído (${completedTests}/${totalTests} testes)`;
+            
+            // Atualizar resumo
+            const summaryStatus = document.getElementById('summaryStatus');
+            if (completedTests === totalTests) {
+                summaryStatus.textContent = '🎉 Todos os testes concluídos com sucesso!';
+                summaryStatus.style.color = '#28a745';
+                summaryStatus.style.fontWeight = 'bold';
+            } else if (completedTests > 0) {
+                summaryStatus.textContent = `${completedTests} de ${totalTests} testes concluídos`;
+                summaryStatus.style.color = '#ffc107';
+            } else {
+                summaryStatus.textContent = 'Nenhum teste concluído ainda';
+                summaryStatus.style.color = '#6c757d';
+            }
+        }
+        
+        // Inicializar com primeira seção aberta
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleSection('profile');
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
